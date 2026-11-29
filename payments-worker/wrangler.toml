@@ -1,0 +1,22 @@
+name = "linklasso-payments"
+main = "src/index.ts"
+compatibility_date = "2026-09-09"
+workers_dev = true
+
+# Custom domain (zone fodylabs.com); `wrangler deploy` creates the custom domain + DNS.
+[[routes]]
+pattern = "pay.linklasso.fodylabs.com"
+custom_domain = true
+
+# Secret PADDLE_CONFIG (JSON, same convention as rent share/taxi/dispute + FodyShot):
+# {"PADDLE_API_KEY","PADDLE_CLIENT_TOKEN","PADDLE_WEBHOOK_SECRET","PADDLE_PRICE_LINKLASSO","PADDLE_ENVIRONMENT":"sandbox|live" (optional)}
+# Unset => payments off (the /buy page shows "not configured"). Optional secret LICENSE_SECRET
+# (else derived from PADDLE_API_KEY). Local dev: .dev.vars.
+# Webhook URL for Paddle: https://pay.linklasso.fodylabs.com/webhooks/paddle
+# (transaction.completed, transaction.canceled, transaction.revised, adjustment.created, adjustment.updated).
+
+[[d1_databases]]
+binding = "DB"
+# Common FodyLabs D1 — shared with FodyShot (`fodyshot_licenses`); LinkLasso uses its own table.
+database_name = "fodylabs_db"
+database_id = "a02427ed-a412-45f6-9603-6b4e6c357935"

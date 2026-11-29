@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Wrangler local state
+.wrangler/
+
+# Local dev secrets (wrangler dev) — never commit
+.dev.vars
+.dev.vars.*
+
+# OS
+.DS_Store
