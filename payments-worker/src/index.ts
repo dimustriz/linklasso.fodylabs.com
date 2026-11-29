@@ -51,7 +51,7 @@ export default {
       return json({ ok: true, paid: payConfigured(env), price: PRO_PRICE_USD });
     }
     if (url.pathname === '/') {
-      return Response.redirect('/buy', 302);
+      return Response.redirect(`${url.origin}/buy`, 302);
     }
     if (url.pathname === '/robots.txt') return new Response(`User-agent: *\nDisallow: /\n`, { headers: { 'Content-Type': 'text/plain' } });
     return Response.redirect(SITE, 302);
