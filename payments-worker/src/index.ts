@@ -47,8 +47,11 @@ export default {
     if (url.pathname === '/buy' || url.pathname === '/buy/') {
       return html(buyPage({ configured: payConfigured(env), clientToken: env.PADDLE_CLIENT_TOKEN, priceId: priceId(env), environment: paddleEnvironment(env) }), 200, { 'Cache-Control': 'no-store' });
     }
-    if (url.pathname === '/' || url.pathname === '/health') {
+    if (url.pathname === '/health') {
       return json({ ok: true, paid: payConfigured(env), price: PRO_PRICE_USD });
+    }
+    if (url.pathname === '/') {
+      return Response.redirect('/buy', 302);
     }
     if (url.pathname === '/robots.txt') return new Response(`User-agent: *\nDisallow: /\n`, { headers: { 'Content-Type': 'text/plain' } });
     return Response.redirect(SITE, 302);
