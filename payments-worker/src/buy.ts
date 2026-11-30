@@ -22,18 +22,30 @@ export function buyPage(o: { configured: boolean; clientToken?: string; priceId?
     cp.className = 'btn primary'; cp.onclick = function () { try { navigator.clipboard.writeText(token); cp.textContent = 'Copied'; } catch (e) {} };
     box.replaceChildren(h, p, code, cp);
   }
+  var claimed = false, pendingTxn = null;
   function claim(txn, tries) {
+    if (claimed) return;
     say('Claiming your license…');
     fetch('/api/claim?txn=' + encodeURIComponent(txn)).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); }).then(function (x) {
-      if (x.s === 200 && x.d.token) { done(txn, x.d.token); return; }
-      if (x.s === 202 && tries < 10) { setTimeout(function () { claim(txn, tries + 1); }, 2000); return; }
-      say('Could not claim the license. Use Restore below with your transaction id.');
-    }).catch(function () { say('Could not claim the license. Use Restore below with your transaction id.'); });
+      if (x.s === 200 && x.d.token) { claimed = true; done(txn, x.d.token); return; }
+      if ((x.s === 202 || x.s === 502) && tries < 20) { setTimeout(function () { claim(txn, tries + 1); }, 2000); return; }
+      say('Could not claim the license. Use Restore below with your transaction id (' + txn + ').');
+    }).catch(function (err) { console.error('[linklasso] claim error', err); if (tries < 20) { setTimeout(function () { claim(txn, tries + 1); }, 2000); } else { say('Could not claim the license. Use Restore below.'); } });
   }
+  function txnOf(e) { return (e && e.data && (e.data.transaction_id || (e.data.transaction && e.data.transaction.id))) || null; }
   if (window.Paddle) {
     if (C.env === 'sandbox') Paddle.Environment.set('sandbox');
     Paddle.Initialize({ token: C.token, eventCallback: function (e) {
-      if (e && e.name === 'checkout.completed') { var tx = e.data && (e.data.transaction_id || (e.data.transaction && e.data.transaction.id)); if (tx) claim(tx, 0); }
+      try { console.log('[linklasso] event', e && e.name, e && e.data && e.data.status, e && e.data && e.data.transaction_id); } catch (err) {}
+      if (!e) return;
+      var tx = txnOf(e);
+      if (e.name === 'checkout.completed') {
+        if (tx) { pendingTxn = tx; try { localStorage.setItem('linklasso_txn', tx); } catch (err) {} claim(tx, 0); }
+      } else if (e.name === 'checkout.updated' && e.data && e.data.status === 'completed') {
+        if (tx && !pendingTxn) { pendingTxn = tx; try { localStorage.setItem('linklasso_txn', tx); } catch (err) {} claim(tx, 0); }
+      } else if (e.name === 'checkout.closed') {
+        if (pendingTxn && !claimed) claim(pendingTxn, 0);
+      }
     } });
   }
   payBtn.onclick = function () {
