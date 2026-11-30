@@ -58,7 +58,24 @@ export function buyPage(o: { configured: boolean; clientToken?: string; priceId?
     Paddle.Checkout.open({ items: [{ priceId: C.price, quantity: 1 }], settings: { displayMode: 'overlay' } });
   };
   document.getElementById('restoreBtn').onclick = function () { var v = document.getElementById('txn').value.trim(); if (/^txn_[a-z0-9]+$/.test(v)) claim(v, 0); else say('Enter a transaction id (txn_…).'); };
-  try { var savedKey = localStorage.getItem('linklasso_license'); if (savedKey) renderKey(savedKey, true); } catch (e) {}
+  // Chrome Web Store extension id (matches the OAuth client "Item ID"); update on publish.
+  var EXT_ID = 'hkigdobahblmmpdljalljhopecbagiei';
+  function renderAlreadyPro() {
+    var h = el('h2', 'You already have Pro');
+    var p = el('p', 'LinkLasso Pro is already active in this browser — no need to buy again.');
+    box.replaceChildren(h, p);
+  }
+  try {
+    var savedKey = localStorage.getItem('linklasso_license');
+    if (savedKey) {
+      renderKey(savedKey, true);
+    } else if (window.chrome && window.chrome.runtime && window.chrome.runtime.sendMessage) {
+      window.chrome.runtime.sendMessage(EXT_ID, { type: 'pro-status' }, function (resp) {
+        if (window.chrome && window.chrome.runtime && window.chrome.runtime.lastError) return;
+        if (resp && resp.pro) renderAlreadyPro();
+      });
+    }
+  } catch (e) {}
 })();
 </script>`
     : '';
