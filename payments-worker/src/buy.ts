@@ -1,4 +1,4 @@
-// Checkout page for LinkLasso Pro (pay.linklasso.fodylabs.com/buy): the only page that loads Paddle.js.
+// Checkout page for LinkLasso Pro (linklasso.fodylabs.com/buy): the only page that loads Paddle.js.
 import { PRO_PRICE_USD } from './pay';
 
 const PRICE = `$${PRO_PRICE_USD}`;

@@ -1,4 +1,4 @@
-// pay.linklasso.fodylabs.com — LinkLasso Pro license backend: Paddle checkout, webhook,
+// linklasso.fodylabs.com — LinkLasso Pro license backend: Paddle checkout, webhook,
 // D1 license ledger and the license API the extension and the landing site talk to.
 import { buyPage } from './buy';
 import { PRO_PRICE_USD, claim, handleWebhook, hydrateConfig, missingConfig, payConfigured, priceId, paddleEnvironment, validTxn, verifyLicense, type Env } from './pay';

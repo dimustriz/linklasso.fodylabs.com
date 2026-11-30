@@ -1,6 +1,6 @@
 # payments-worker (LinkLasso Pro)
 
-`pay.linklasso.fodylabs.com` — лицензионный бэкенд LinkLasso Pro: Paddle checkout → D1 ledger → подписанный лицензионный ключ. Один Cloudflare Worker, тот же паттерн, что FodyShot (`fodyshot/payments-worker`) и `rent.fodylabs.com` (share/taxi/dispute). Делит общую базу `fodylabs_db` с FodyShot.
+`linklasso.fodylabs.com` — лицензионный бэкенд LinkLasso Pro: Paddle checkout → D1 ledger → подписанный лицензионный ключ. Один Cloudflare Worker, тот же паттерн, что FodyShot (`fodyshot/payments-worker`) и `rent.fodylabs.com` (share/taxi/dispute). Делит общую базу `fodylabs_db` с FodyShot.
 
 ## Endpoints
 
@@ -45,11 +45,11 @@ npm run db:init            # wrangler d1 execute fodylabs_db --remote --file=./s
 # 2) залить секрет (один JSON!)
 npx wrangler secret put PADDLE_CONFIG
 
-# 3) задеплоить (создаст custom domain pay.linklasso.fodylabs.com + DNS)
+# 3) задеплоить (создаст custom domain linklasso.fodylabs.com + DNS)
 npm run deploy
 ```
 
-URL вебхука в Paddle: `https://pay.linklasso.fodylabs.com/webhooks/paddle`.
+URL вебхука в Paddle: `https://linklasso.fodylabs.com/webhooks/paddle`.
 
 ## Лицензионный ключ
 
