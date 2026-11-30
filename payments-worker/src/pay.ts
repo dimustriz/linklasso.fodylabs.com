@@ -155,7 +155,9 @@ export async function handleWebhook(env: Env, request: Request): Promise<{ statu
   }
   if ((type === 'adjustment.created' || type === 'adjustment.updated') && (d.action === 'refund' || d.action === 'chargeback')) {
     const txn = String(d.transaction_id || '');
-    if (d.status === 'approved' && d.type !== 'partial' && validTxn(txn)) await revoke(env, txn);
+    // Revoke on ANY approved refund/chargeback (full or partial): a partial refund
+    // on a one-time license would otherwise leave Pro active at a fraction of price.
+    if (d.status === 'approved' && validTxn(txn)) await revoke(env, txn);
     return { status: 200, body: { ok: true } };
   }
   if (type !== 'transaction.completed') return { status: 200, body: { ok: true, note: 'ignored' } };
