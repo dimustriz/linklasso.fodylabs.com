@@ -15,12 +15,17 @@ export function buyPage(o: { configured: boolean; clientToken?: string; priceId?
   var msg = document.getElementById('msg'), payBtn = document.getElementById('payBtn'), box = document.getElementById('payBox');
   function say(t) { msg.textContent = t; }
   function el(tag, text, cls) { var e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
-  function done(txn, token) {
-    try { localStorage.setItem('linklasso_txn', txn); if (token) localStorage.setItem('linklasso_license', token); } catch (e) {}
-    var h = el('h2', 'Your Pro license'), p = el('p', 'Copy this key into the LinkLasso extension (Options → Pro).'), code = el('code', token), cp = el('button', 'Copy key');
+  function renderKey(token, already) {
+    var h = el('h2', already ? 'You already have Pro' : 'Your Pro license');
+    var p = el('p', already ? 'Your license key — copy it into the extension if you ever need to re-activate:' : 'Copy this key into the LinkLasso extension (Options → Pro).');
+    var code = el('code', token), cp = el('button', 'Copy key');
     code.style.cssText = 'display:block;word-break:break-all;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0';
     cp.className = 'btn primary'; cp.onclick = function () { try { navigator.clipboard.writeText(token); cp.textContent = 'Copied'; } catch (e) {} };
     box.replaceChildren(h, p, code, cp);
+  }
+  function done(txn, token) {
+    try { if (txn) localStorage.setItem('linklasso_txn', txn); if (token) localStorage.setItem('linklasso_license', token); } catch (e) {}
+    renderKey(token, false);
   }
   var claimed = false, pendingTxn = null;
   function claim(txn, tries) {
@@ -53,6 +58,7 @@ export function buyPage(o: { configured: boolean; clientToken?: string; priceId?
     Paddle.Checkout.open({ items: [{ priceId: C.price, quantity: 1 }], settings: { displayMode: 'overlay' } });
   };
   document.getElementById('restoreBtn').onclick = function () { var v = document.getElementById('txn').value.trim(); if (/^txn_[a-z0-9]+$/.test(v)) claim(v, 0); else say('Enter a transaction id (txn_…).'); };
+  try { var savedKey = localStorage.getItem('linklasso_license'); if (savedKey) renderKey(savedKey, true); } catch (e) {}
 })();
 </script>`
     : '';
