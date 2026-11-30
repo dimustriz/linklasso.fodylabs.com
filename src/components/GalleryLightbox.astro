@@ -1,0 +1,141 @@
+---
+// Shared full-screen image lightbox, ported from the penlac-demo project and kept
+// behaviourally identical so it can stay in sync across Fody Labs repos.
+//
+// VERSION: 1.1.0
+//
+// Any element carrying `data-lightbox` opens here when clicked. `data-full`,
+// when present, is the full-resolution URL opened instead of the responsive
+// `currentSrc`/`src`.
+//
+// Deliberately does NOT touch history (no pushState/back) — under Astro's
+// ViewTransitions router a `history.back()` triggers a page re-fetch + DOM
+// swap that wipes any client-side-rendered gallery.
+//
+// Apply `.gallery-zoom` to a wrapper that already clips (overflow:hidden); its
+// direct <img> child gently scales up on hover.
+const VERSION = '1.1.0';
+---
+<div class="lightbox" data-gallery-lightbox-version={VERSION} role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true" inert>
+  <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
+  <img class="lightbox__img" alt="" />
+</div>
+
+<script is:inline>
+  (function () {
+    if (window.__galleryLightboxBound) return;
+    window.__galleryLightboxBound = true;
+
+    function overlay() {
+      return document.querySelector('.lightbox');
+    }
+
+    function open(src) {
+      var o = overlay();
+      if (!o) return;
+      o.querySelector('.lightbox__img').src = src;
+      o.classList.add('is-open');
+      o.setAttribute('aria-hidden', 'false');
+      o.removeAttribute('inert');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      var o = overlay();
+      if (!o) return;
+      o.classList.remove('is-open');
+      o.setAttribute('aria-hidden', 'true');
+      o.setAttribute('inert', '');
+      document.body.style.overflow = '';
+      o.querySelector('.lightbox__img').removeAttribute('src');
+    }
+
+    document.addEventListener('click', function (e) {
+      var el = e.target;
+      var trigger = el && el.closest ? el.closest('[data-lightbox]') : null;
+      if (trigger) {
+        e.preventDefault();
+        open(
+          trigger.getAttribute('data-full') ||
+            trigger.currentSrc ||
+            trigger.getAttribute('src') ||
+            trigger.src
+        );
+      } else if (
+        el &&
+        el.classList &&
+        (el.classList.contains('lightbox') || el.classList.contains('lightbox__close'))
+      ) {
+        close();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var o = overlay();
+        if (o && o.classList.contains('is-open')) close();
+      }
+    });
+  })();
+</script>
+
+<style is:global>
+  [data-lightbox] {
+    cursor: zoom-in;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.86);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox__img {
+    max-width: 92vw;
+    max-height: 86vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .gallery-zoom {
+    overflow: hidden;
+  }
+
+  .gallery-zoom > img {
+    transition: transform 0.45s ease;
+  }
+
+  .gallery-zoom:hover > img,
+  .gallery-zoom:focus-visible > img {
+    transform: scale(1.06);
+  }
+</style>
