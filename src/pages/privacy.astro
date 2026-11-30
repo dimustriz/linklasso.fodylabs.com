@@ -39,14 +39,14 @@ import SiteMenu from '../components/SiteMenu.astro';
     <p>All of the following is stored in your browser via <code>chrome.storage</code> and never leaves your device except as described in "Network requests" below:</p>
     <ul>
       <li><strong>Settings</strong> — your preferences (trigger key/button, actions, filters, queue options) and saved presets.</li>
-      <li><strong>Pro status</strong> — a cached flag indicating whether you have an active paid plan or trial (set by the payment provider).</li>
+      <li><strong>Pro status</strong> — a cached flag indicating whether you have an active license (set by the payment provider).</li>
       <li><strong>Queue state</strong> — the list of links waiting to be opened, for the "smart queue" feature.</li>
     </ul>
     <p>Settings may sync between your Chrome profiles if you have Chrome Sync enabled (via <code>chrome.storage.sync</code>).</p>
 
     <h2>Network requests</h2>
     <ul>
-      <li><strong>extensionpay.com</strong> — used to check your paid/trial status and to initiate checkout. Payments are handled by <strong>Paddle</strong>, which acts as the merchant of record; LinkLasso does not see or store your card data.</li>
+      <li><strong>linklasso.fodylabs.com</strong> — used to verify your license and to initiate checkout. Payments are handled by <strong>Paddle</strong>, which acts as the merchant of record; LinkLasso does not see or store your card data.</li>
       <li><strong>The links you select</strong> — only when you run the "Enrich" action, LinkLasso fetches a small portion of each selected page (the first ~150 KB) to read its title, description and OpenGraph image. This happens on demand, only for the URLs you explicitly chose, and the result is placed directly into your export — it is not stored or sent anywhere else.</li>
       <li><strong>Google Sheets (optional, Pro)</strong> — only when you run the "Sheets" action, LinkLasso asks you to sign in with Google (<code>chrome.identity</code>, scope <code>https://www.googleapis.com/auth/drive.file</code> — grants access only to files the extension itself creates), creates a <strong>new</strong> spreadsheet in your own Google Drive, and writes the selected links into it (title, URL, domain, and — with enrichment — page title, description and OG image). The data travels directly from your browser to the Google Sheets API and into your account; LinkLasso does not read your existing spreadsheets or other Drive files, and does not store or send this data anywhere else. You can disconnect Google at any time from the settings.</li>
     </ul>
@@ -69,8 +69,7 @@ import SiteMenu from '../components/SiteMenu.astro';
 
     <h2>Third-party services</h2>
     <ul>
-      <li><strong>ExtensionPay</strong> (extensionpay.com) — payment and Pro-status management. See their privacy policy for details.</li>
-      <li><strong>Paddle</strong> — merchant of record (payments, invoicing and tax), used via ExtensionPay.</li>
+      <li><strong>Paddle</strong> — merchant of record (payments, invoicing and tax). See Paddle's privacy policy for details.</li>
     </ul>
 
     <h2>Contact</h2>
