@@ -22,6 +22,7 @@ export function buyPage(o: { configured: boolean; clientToken?: string; priceId?
     code.style.cssText = 'display:block;word-break:break-all;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0';
     cp.className = 'btn primary'; cp.onclick = function () { try { navigator.clipboard.writeText(token); cp.textContent = 'Copied'; } catch (e) {} };
     box.replaceChildren(h, p, code, cp);
+    box.style.visibility = 'visible';
   }
   function done(txn, token) {
     try { if (txn) localStorage.setItem('linklasso_txn', txn); if (token) localStorage.setItem('linklasso_license', token); } catch (e) {}
@@ -64,18 +65,23 @@ export function buyPage(o: { configured: boolean; clientToken?: string; priceId?
     var h = el('h2', 'You already have Pro');
     var p = el('p', 'LinkLasso Pro is already active in this browser — no need to buy again.');
     box.replaceChildren(h, p);
+    box.style.visibility = 'visible';
   }
+  function showBuy() { box.style.visibility = 'visible'; }
   try {
     var savedKey = localStorage.getItem('linklasso_license');
     if (savedKey) {
       renderKey(savedKey, true);
     } else if (window.chrome && window.chrome.runtime && window.chrome.runtime.sendMessage) {
       window.chrome.runtime.sendMessage(EXT_ID, { type: 'pro-status' }, function (resp) {
-        if (window.chrome && window.chrome.runtime && window.chrome.runtime.lastError) return;
+        if (window.chrome && window.chrome.runtime && window.chrome.runtime.lastError) { showBuy(); return; }
         if (resp && resp.pro) renderAlreadyPro();
+        else showBuy();
       });
+    } else {
+      showBuy();
     }
-  } catch (e) {}
+  } catch (e) { showBuy(); }
 })();
 </script>`
     : '';
@@ -87,7 +93,7 @@ export function buyPage(o: { configured: boolean; clientToken?: string; priceId?
     <div class="box">
       ${!live
         ? `<p>Payments are not configured yet.</p><p><a class="btn" href="https://linklasso.fodylabs.com/">← Back to LinkLasso</a></p>`
-        : `<div id="payBox">
+        : `<div id="payBox" style="visibility:hidden">
         <p class="price">${PRICE} <small>USD · one-time</small></p>
         <button class="btn primary" id="payBtn" type="button">Buy Pro — ${PRICE}</button>
         <p id="msg" role="status"></p>
