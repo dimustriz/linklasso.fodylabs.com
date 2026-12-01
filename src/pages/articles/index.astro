@@ -1,0 +1,99 @@
+---
+import '../../styles/global.css';
+import SiteHead from '../../components/SiteHead.astro';
+import SiteMenu from '../../components/SiteMenu.astro';
+
+const title = 'LinkLasso articles — select, open and export links';
+const description = 'Guides and comparisons for collecting links: the Linkclump shutdown, bulk link opening, SEO competitor research and more.';
+const canonical = 'https://linklasso.fodylabs.com/articles/';
+
+interface Item { slug: string; title: string; description: string; }
+const articles: Item[] = [
+  {
+    slug: 'linkclump-removed',
+    title: "Linkclump was removed from Chrome — here's the best alternative",
+    description: "The drag-to-open-links extension disappeared when Chrome retired Manifest V2. Here's what to use instead and how to migrate in two minutes.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  publisher: { '@type': 'Organization', name: 'Fody Labs', url: 'https://fodylabs.com' },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://linklasso.fodylabs.com/articles/${a.slug}`, name: a.title })),
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <SiteHead />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/favicon.png" sizes="64x64" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <style is:global>
+    .articles-list { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    .articles-list h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 10px; }
+    .articles-list .lead { color: var(--muted); font-size: 19px; margin: 0 0 32px; }
+    .articles-list ol { list-style: none; margin: 0; padding: 0; }
+    .articles-list li { padding: 22px 0; border-top: 1px solid var(--line); }
+    .articles-list h2 { margin: 0 0 6px; font-size: 22px; }
+    .articles-list h2 a { color: var(--ink); text-decoration: none; }
+    .articles-list h2 a:hover { color: var(--accent-2); }
+    .articles-list li p { margin: 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" class="logo" />LinkLasso</a>
+    <nav class="pnav" id="topNav"><a href="/" data-priority="1">Home</a></nav>
+    <SiteMenu />
+  </header>
+
+  <main class="articles-list">
+    <h1>Articles</h1>
+    <p class="lead">{description}</p>
+    <ol>
+      {articles.map((a) => (
+        <li>
+          <h2><a href={`/articles/${a.slug}`}>{a.title}</a></h2>
+          <p>{a.description}</p>
+        </li>
+      ))}
+    </ol>
+  </main>
+
+  <footer class="section alt footer">
+    <div class="container">
+      <div class="muted">LinkLasso · Select, Open &amp; Export Multiple Links</div>
+      <div class="flinks">
+        <a href="/">Home</a>
+        <a href="/linkclump-alternative/">Compare</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://fodylabs.com">FodyLabs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js" is:inline></script>
+  <script is:inline>I18N.init();</script>
+</body>
+</html>
