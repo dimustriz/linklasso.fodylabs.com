@@ -60,7 +60,7 @@ export function buyPage(o: { configured: boolean; clientToken?: string; priceId?
   };
   document.getElementById('restoreBtn').onclick = function () { var v = document.getElementById('txn').value.trim(); if (/^txn_[a-z0-9]+$/.test(v)) claim(v, 0); else say('Enter a transaction id (txn_…).'); };
   // Chrome Web Store extension id (matches the OAuth client "Item ID"); update on publish.
-  var EXT_ID = 'hkigdobahblmmpdljalljhopecbagiei';
+  var EXT_ID = 'gcjdbidafoocbpkgicclcgbjmkloilei';
   function renderAlreadyPro() {
     var h = el('h2', 'You already have Pro');
     var p = el('p', 'LinkLasso Pro is already active in this browser — no need to buy again.');
