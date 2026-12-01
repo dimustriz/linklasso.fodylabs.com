@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 const SITE = 'https://linklasso.fodylabs.com';
-const pages = ['/', '/linkclump-alternative/', '/privacy/', '/terms/', '/articles/', '/articles/linkclump-removed/', '/articles/open-multiple-links/', '/articles/copy-all-urls/'];
+const pages = ['/', '/linkclump-alternative/', '/privacy/', '/terms/', '/articles/', '/articles/linkclump-removed/', '/articles/open-multiple-links/', '/articles/copy-all-urls/', '/articles/competitor-link-research/', '/articles/bulk-open-links/'];
 
 export const GET: APIRoute = () => {
   const xml =

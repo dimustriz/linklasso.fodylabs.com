@@ -1,0 +1,88 @@
+---
+import Article from '../../../docs/articles/competitor-link-research/index.md';
+import '../../styles/global.css';
+import SiteHead from '../../components/SiteHead.astro';
+import SiteMenu from '../../components/SiteMenu.astro';
+
+const title = 'SEO competitor research: collect links and export them to a spreadsheet';
+const description = "Pull a competitor's outbound links, enrich them with titles and descriptions, and export a spreadsheet — the whole audit in one pass.";
+const canonical = 'https://linklasso.fodylabs.com/articles/competitor-link-research';
+const cover = 'https://linklasso.fodylabs.com/screenshots/enrich-full.webp';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <SiteHead />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={cover} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={cover} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/favicon.png" sizes="64x64" />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: title, description, image: cover, url: canonical, mainEntityOfPage: canonical, author: { '@type': 'Organization', name: 'Fody Labs', url: 'https://fodylabs.com' }, publisher: { '@type': 'Organization', name: 'Fody Labs', url: 'https://fodylabs.com' } })} />
+  <style is:global>
+    .article-page { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+    .article-page h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 0 0 14px; }
+    .article-page .dek { color: var(--muted); font-size: 19px; margin: 0 0 28px; }
+    .article-page .cover { display: block; width: 100%; height: auto; margin: 0 0 34px; border-radius: 14px; border: 1px solid var(--line); }
+    .article-page .prose { font-size: 17px; line-height: 1.75; }
+    .article-page .prose h2 { margin: 2em 0 .5em; font-size: 26px; }
+    .article-page .prose h3 { margin: 1.6em 0 .5em; font-size: 20px; }
+    .article-page .prose p { margin: 0 0 1.25em; }
+    .article-page .prose ul, .article-page .prose ol { padding-left: 1.4em; margin: 0 0 1.4em; }
+    .article-page .prose li { margin: .35em 0; }
+    .article-page .prose blockquote { margin: 1.5em 0; padding: .2em 0 .2em 1.1em; border-left: 4px solid var(--line); color: var(--muted); }
+    .article-page .prose pre { overflow-x: auto; padding: 16px; border-radius: 12px; background: #0f172a; color: #e2e8f0; font-size: 14px; line-height: 1.55; }
+    .article-page .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .article-page .prose p code, .article-page .prose li code { padding: .12em .35em; border-radius: 5px; background: var(--bg); border: 1px solid var(--line); font-size: .9em; }
+    .article-page .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 14px; line-height: 1.5; margin: 0 0 1.5em; }
+    .article-page .prose th, .article-page .prose td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .article-page .prose th { background: var(--bg); }
+    .article-page .prose img { max-width: 100%; height: auto; border-radius: 12px; }
+    .article-page .prose a { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" class="logo" />LinkLasso</a>
+    <nav class="pnav" id="topNav"><a href="/articles/" data-priority="1">All articles</a></nav>
+    <SiteMenu />
+  </header>
+
+  <div class="article-page">
+    <h1>{title}</h1>
+    <p class="dek">{description}</p>
+    <img class="cover" src="/screenshots/enrich-full.webp" alt="LinkLasso enriched competitor links exported to Google Sheets" width="1280" height="800" />
+    <div class="prose"><Article /></div>
+  </div>
+
+  <footer class="section alt footer">
+    <div class="container">
+      <div class="muted">LinkLasso · Select, Open &amp; Export Multiple Links</div>
+      <div class="flinks">
+        <a href="/">Home</a>
+        <a href="/articles/">Articles</a>
+        <a href="/linkclump-alternative/">Compare</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://fodylabs.com">FodyLabs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/i18n.js" is:inline></script>
+  <script is:inline>I18N.init();</script>
+</body>
+</html>
