@@ -10,6 +10,7 @@ Landing page for the **LinkLasso** Chrome extension, built on **Astro** (same st
 - `src/lib/ui/*.ts` — shared menu / priority-nav / autohide (vendored).
 - `src/styles/global.css` — LinkLasso palette (`--accent: #16a34a`) + landing styles.
 - `public/i18n.js` — client-side i18n (7 languages: en, de, es, fr, it, ru, uk).
+- `marketing/` — store listing, audience & messaging, landing copy and SEO docs (moved from the `chrome-tools` repo).
 
 ## Commands
 
@@ -39,8 +40,8 @@ https://linklasso.fodylabs.com/terms
 
 ## Before publishing
 
-- Replace the placeholder `href="#"` on the **Install** / **Start free trial** buttons with the real Chrome Web Store link.
-- Replace the screenshot placeholders in `public/screenshots/` with real screenshots.
+- ✅ Install buttons point at the Chrome Web Store (`https://chromewebstore.google.com/detail/gcjdbidafoocbpkgicclcgbjmkloilei`).
+- ✅ Screenshots in `public/screenshots/` are real (generated from `chrome-tools/tools/screenshots`).
 
 ## Push to GitHub
 
