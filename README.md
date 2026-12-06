@@ -23,13 +23,9 @@ npm run preview   # preview the build
 
 ## Deploy
 
-Static site on Cloudflare Pages (`linklasso.fodylabs.com`). GitHub Actions (`.github/workflows/deploy.yml`) runs `npm run build` → `dist/` and `wrangler pages deploy` on every push to `main`.
+Static site on Cloudflare Pages (`linklasso.fodylabs.com`). The Cloudflare Pages project **`linklasso-fodylabs-com`** is connected to GitHub via Git integration and builds/deploys automatically on every push to `main` — no GitHub Actions and no API token required.
 
-Required in the GitHub repo settings:
-
-- **Secrets** — `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
-
-The Cloudflare Pages project name is hardcoded in the workflow as `linklasso`.
+Build settings: command `npm run build`, output directory `dist`, production branch `main`.
 
 The store / OAuth consent screen URLs:
 
